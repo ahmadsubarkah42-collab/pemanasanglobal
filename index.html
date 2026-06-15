@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proses Pemanasan Global – Panduan untuk Siswa SMA</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0a0a2e;
+  --navy2: #0d1547;
+  --navy3: #111a5e;
+  --sun: #FFD700;
+  --sun-glow: #FF8C00;
+  --earth-cool: #1a6b3c;
+  --earth-hot: #c0392b;
+  --ghg: rgba(128,128,128,0.5);
+  --rad-orange: #FF6B35;
+  --rad-red: #FF0000;
+  --white: #FFFFFF;
+  --accent: #00d4ff;
+  --green: #2ecc71;
+  --warn: #e74c3c;
+}
+html { scroll-behavior: smooth; }
+html, body { height: 100%; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #000;
+  color: var(--white);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 16:9 APP FRAME ===== */
+#app-frame {
+  position: relative;
+  z-index: 1;
+  background: var(--navy);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  width: 100vw;
+  height: 56.25vw; /* ratio 9/16 */
+  max-width: 177.78vh; /* ratio 16/9 */
+  max-height: 100vh;
+  box-shadow: 0 0 0 1px rgba(0,212,255,0.15), 0 25px 80px rgba(0,0,0,0.7);
+}
+@media (max-aspect-ratio: 4/3) {
+  #app-frame {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    box-shadow: none;
+  }
+}
+
+/* ===== SOUND TOGGLE ===== */
+.sound-toggle-anchor {
+  position: sticky; top: 0; left: 0;
+  height: 0; z-index: 60;
+}
+#sound-toggle {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(0,212,255,0.12);
+  border: 1px solid rgba(0,212,255,0.4);
+  color: var(--accent);
+  font-size: 17px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+}
+#sound-toggle:hover { background: rgba(0,212,255,0.22); transform: scale(1.08); }
+#sound-toggle.muted { color: rgba(255,255,255,0.35); border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+
+/* ===== STARFIELD ===== */
+#starfield {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute; background: #fff; border-radius: 50%;
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0.2; transform: scale(1); }
+  50% { opacity:1; transform: scale(1.4); }
+}
+
+/* ===== LAYOUT ===== */
+.page { position: relative; z-index: 1; }
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 28px 20px 16px;
+  background: linear-gradient(180deg, #000020 0%, transparent 100%);
+  border-bottom: 1px solid rgba(0,212,255,0.2);
+}
+.header-badge {
+  display: inline-block;
+  background: rgba(0,212,255,0.12);
+  border: 1px solid rgba(0,212,255,0.4);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+header h1 {
+  font-size: clamp(18px, 4vw, 32px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+header p.subtitle {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px;
+}
+.creator-tag {
+  margin-top: 8px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress-section {
+  padding: 14px 20px 10px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.progress-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px; height: 8px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #7b2ff7);
+  border-radius: 10px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+.step-dots {
+  display: flex; justify-content: center; gap: 8px; margin-top: 8px;
+}
+.step-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  cursor: pointer; transition: all 0.3s;
+}
+.step-dot.active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.step-dot.done { background: var(--green); border-color: var(--green); }
+
+/* ===== MAIN STAGE ===== */
+#main-stage {
+  max-width: 900px;
+  margin: 10px auto;
+  padding: 0 16px;
+}
+
+/* ===== SIMULATION PANELS ===== */
+.sim-panel {
+  display: none;
+  animation: fadeIn 0.5s ease;
+  flex-direction: column;
+  gap: 16px;
+}
+.sim-panel.active { display: flex; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+.stage-label {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 4px;
+}
+.stage-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: #000;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 12px; flex-shrink: 0;
+}
+.stage-title {
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 700; margin-bottom: 8px;
+  color: var(--white);
+}
+
+/* Canvas area */
+.canvas-box {
+  background: linear-gradient(160deg, #050520 0%, #0a0a3e 100%);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+  min-height: 240px;
+  display: flex; align-items: center; justify-content: center;
+}
+.canvas-box::before {
+  content:'';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.info-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.85);
+}
+.info-box strong { color: var(--accent); }
+.info-box .ref {
+  display: block; margin-top: 8px;
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  font-style: italic;
+}
+
+/* ===== SCENE 1: SUN→EARTH ===== */
+#scene1-svg { width: 100%; max-width: 500px; }
+.sun-circle { animation: sunPulse 2s ease-in-out infinite; transform-origin: 60px 100px; }
+@keyframes sunPulse {
+  0%,100% { filter: drop-shadow(0 0 10px #FFD700); }
+  50% { filter: drop-shadow(0 0 28px #FF8C00); }
+}
+.ray { stroke-dasharray: 160; stroke-dashoffset: 160; animation: rayDraw 1.2s ease forwards; }
+.ray:nth-child(1) { animation-delay: 0.3s; }
+.ray:nth-child(2) { animation-delay: 0.6s; }
+.ray:nth-child(3) { animation-delay: 0.9s; }
+.ray:nth-child(4) { animation-delay: 1.1s; }
+.ray:nth-child(5) { animation-delay: 1.3s; }
+@keyframes rayDraw { to { stroke-dashoffset: 0; } }
+.atmo-glow { animation: atmoBreath 3s ease-in-out infinite; }
+@keyframes atmoBreath { 0%,100% {opacity:0.3} 50%{opacity:0.6} }
+
+/* ===== SCENE 2: GREENHOUSE ===== */
+#scene2-svg { width: 100%; max-width: 500px; }
+.ghg-layer { animation: ghgPulse 2.5s ease-in-out infinite; }
+@keyframes ghgPulse { 0%,100%{opacity:0.4} 50%{opacity:0.7} }
+.reflect-arrow { stroke-dasharray: 200; stroke-dashoffset: 200; }
+.reflect-arrow.go { animation: arrowGo 1s ease forwards; }
+@keyframes arrowGo { to { stroke-dashoffset: 0; } }
+
+/* ===== SCENE 3: INDUSTRY ===== */
+#scene3-svg { width: 100%; max-width: 540px; }
+.factory { opacity: 0; animation: popIn 0.5s ease forwards; }
+.factory:nth-child(1) { animation-delay: 0.3s; }
+.factory:nth-child(2) { animation-delay: 0.8s; }
+.factory:nth-child(3) { animation-delay: 1.3s; }
+.factory:nth-child(4) { animation-delay: 1.8s; }
+@keyframes popIn { to { opacity: 1; } }
+.smoke { animation: smokeDrift 2s ease-in-out infinite; transform-origin: center bottom; }
+.smoke:nth-child(odd) { animation-delay: 0.5s; }
+@keyframes smokeDrift {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-30px) scale(1.4); opacity: 0; }
+}
+
+/* ===== SCENE 4: ACCUMULATION ===== */
+#scene4-svg { width: 100%; max-width: 500px; }
+.thick-layer { animation: layerThicken 1.5s ease forwards; }
+@keyframes layerThicken { from{opacity:0; transform: scaleY(0.5);} to{opacity:1; transform: scaleY(1);} }
+.bounce-arrow {
+  stroke-dasharray: 200; stroke-dashoffset: 200;
+  animation: arrowGo 0.8s ease forwards;
+}
+.bounce-arrow:nth-child(1) { animation-delay: 0.2s; }
+.bounce-arrow:nth-child(2) { animation-delay: 0.6s; }
+.bounce-arrow:nth-child(3) { animation-delay: 1.0s; }
+.bounce-arrow:nth-child(4) { animation-delay: 1.4s; }
+
+/* ===== SCENE 5: EARTH HEATING ===== */
+#earth-globe {
+  width: 160px; height: 160px; border-radius: 50%;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 2s ease;
+  box-shadow: 0 0 40px rgba(26,107,60,0.6);
+  background: radial-gradient(circle at 35% 35%, #2980b9 0%, #1a6b3c 40%, #0d4f2a 100%);
+}
+#earth-globe.warm {
+  background: radial-gradient(circle at 35% 35%, #e67e22 0%, #c0392b 40%, #7f2a1a 100%);
+  box-shadow: 0 0 60px rgba(192,57,43,0.8);
+}
+#earth-globe::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.temp-indicator {
+  margin-top: 14px; font-size: 28px; font-weight: 800;
+  color: var(--green);
+  transition: color 1.5s ease;
+  text-align: center;
+}
+.temp-indicator.hot { color: var(--warn); }
+.temp-label { font-size: 12px; color: rgba(255,255,255,0.5); text-align: center; }
+
+/* ===== SCENE 5 INNER SVG ===== */
+#heat-arrows { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ===== SLIDER SCENE ===== */
+.slider-section {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 4px;
+}
+.slider-section h4 { font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+input[type=range] {
+  width: 100%; accent-color: var(--accent);
+  cursor: pointer; height: 6px; border-radius: 4px;
+}
+.slider-labels { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.slider-output {
+  margin-top: 10px; display: flex; gap: 12px;
+}
+.s-bar {
+  flex: 1; border-radius: 8px; overflow: hidden;
+  height: 40px; position: relative;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.s-bar-fill {
+  height: 100%; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; transition: width 0.4s ease;
+}
+.s-bar-fill.natural { background: linear-gradient(90deg, #27ae60, #1abc9c); }
+.s-bar-fill.human { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+
+/* ===== SCENE 6: IMPACT CARDS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+.flip-card {
+  perspective: 600px; height: 140px; cursor: pointer;
+}
+.flip-card-inner {
+  position: relative; width:100%; height:100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-front, .flip-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 10px;
+  text-align: center;
+}
+.flip-front {
+  background: linear-gradient(160deg, #1a1a4e, #111035);
+  border: 1px solid rgba(0,212,255,0.2);
+}
+.flip-front .icon { font-size: 36px; margin-bottom: 8px; }
+.flip-front .card-title { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.9); }
+.flip-back {
+  background: linear-gradient(160deg, #1a3a5c, #0d2a45);
+  border: 1px solid rgba(255,107,53,0.4);
+  transform: rotateY(180deg);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.85);
+}
+.flip-back .back-title { font-weight: 700; color: var(--rad-orange); margin-bottom: 5px; font-size: 12px; }
+.tap-hint { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+/* ===== QUIZ SECTION ===== */
+#quiz-section {
+  max-width: 900px; margin: 0 auto; padding: 0 16px 30px;
+  display: none;
+}
+#quiz-section.active { display: block; animation: fadeIn 0.5s ease; }
+.quiz-header {
+  text-align: center; margin-bottom: 20px;
+}
+.quiz-header h2 { font-size: 20px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+.quiz-header p { font-size: 13px; color: rgba(255,255,255,0.5); }
+.quiz-progress { font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+.question-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 20px;
+  margin-bottom: 16px;
+}
+.question-text { font-size: 14px; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+.question-num { color: var(--accent); font-size: 11px; letter-spacing: 1px; margin-bottom: 6px; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-btn {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--white); font-size: 13px;
+  cursor: pointer; text-align: left;
+  transition: all 0.25s;
+  display: flex; align-items: center; gap: 10px;
+}
+.option-btn:hover:not(.disabled) { background: rgba(0,212,255,0.1); border-color: var(--accent); }
+.option-btn.correct { background: rgba(46,204,113,0.2); border-color: #2ecc71; }
+.option-btn.wrong { background: rgba(231,76,60,0.2); border-color: #e74c3c; }
+.option-btn.disabled { cursor: default; }
+.option-letter {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.explanation {
+  margin-top: 10px; padding: 10px 12px;
+  background: rgba(0,212,255,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-size: 12px; line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+  display: none;
+}
+.explanation.show { display: block; }
+
+.quiz-result {
+  text-align: center; padding: 30px 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  display: none;
+}
+.quiz-result.show { display: block; animation: fadeIn 0.5s ease; }
+.score-circle {
+  width: 100px; height: 100px; border-radius: 50%;
+  border: 4px solid var(--accent);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  background: rgba(0,212,255,0.08);
+}
+.score-num { font-size: 28px; font-weight: 800; color: var(--accent); }
+.score-den { font-size: 12px; color: rgba(255,255,255,0.4); }
+.result-msg { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.result-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+/* ===== BUTTONS ===== */
+.btn-row {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; margin-top: 10px;
+}
+.btn {
+  padding: 10px 22px; border-radius: 30px;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; border: none;
+  transition: all 0.25s;
+  letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+  color: #000;
+  box-shadow: 0 4px 20px rgba(0,212,255,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,212,255,0.5); }
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.14); }
+.btn-danger {
+  background: rgba(231,76,60,0.15);
+  border: 1px solid rgba(231,76,60,0.4);
+  color: #e74c3c;
+}
+.btn-danger:hover { background: rgba(231,76,60,0.25); }
+.btn:disabled { opacity: 0.4; cursor: default; transform: none !important; }
+
+/* ===== POPUP ===== */
+#popup-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 100; display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+#popup-overlay.open { display: flex; }
+#popup-box {
+  background: linear-gradient(160deg, #0d1547, #111035);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 16px; padding: 24px;
+  max-width: 420px; width: 100%;
+  position: relative;
+  animation: popupIn 0.3s ease;
+}
+@keyframes popupIn { from{transform: scale(0.9); opacity:0;} to{transform: scale(1); opacity:1;} }
+#popup-box h3 { color: var(--accent); margin-bottom: 8px; font-size: 16px; }
+#popup-box p { font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.85); }
+#popup-box .close-btn {
+  position: absolute; top: 12px; right: 14px;
+  background: none; border: none; color: rgba(255,255,255,0.5);
+  font-size: 20px; cursor: pointer; line-height: 1;
+}
+#popup-box .close-btn:hover { color: #fff; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  margin-top: 10px;
+}
+footer span { color: rgba(0,212,255,0.5); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .slider-output { flex-direction: column; }
+  header h1 { font-size: 16px; }
+  .btn { padding: 9px 16px; font-size: 12px; }
+}
+
+/* ===== SCENE5 container ===== */
+.scene5-center {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; padding: 10px;
+}
+.heat-badge {
+  display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center;
+}
+.heat-tag {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  background: rgba(255,107,53,0.15);
+  border: 1px solid rgba(255,107,53,0.4);
+  color: var(--rad-orange);
+}
+
+/* Tooltip on clickable elements */
+[data-popup] { cursor: pointer; }
+[data-popup]:hover { filter: brightness(1.2); }
+
+/* GAS TAGS in scene3 */
+.gas-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.gas-tag {
+  padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Start screen */
+#start-screen {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 360px; text-align: center; padding: 30px 20px;
+  gap: 16px;
+}
+.earth-intro {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2980b9 0%, #1a6b3c 40%, #0d4f2a 100%);
+  box-shadow: 0 0 40px rgba(26,107,60,0.5), 0 0 80px rgba(41,128,185,0.2);
+  margin: 0 auto;
+  animation: earthRotate 8s linear infinite, earthGlow 3s ease-in-out infinite;
+  position: relative;
+}
+.earth-intro::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+}
+@keyframes earthRotate {
+  0% { box-shadow: 0 0 40px rgba(26,107,60,0.5), 0 0 80px rgba(41,128,185,0.2); }
+  50% { box-shadow: 0 0 60px rgba(26,107,60,0.8), 0 0 100px rgba(41,128,185,0.3); }
+  100% { box-shadow: 0 0 40px rgba(26,107,60,0.5), 0 0 80px rgba(41,128,185,0.2); }
+}
+@keyframes earthGlow {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+#start-screen h2 { font-size: clamp(15px, 3vw, 20px); font-weight: 700; color: #fff; }
+#start-screen p { font-size: 13px; color: rgba(255,255,255,0.55); max-width: 420px; line-height: 1.7; }
+
+.objectives {
+  background: rgba(0,212,255,0.06);
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 10px; padding: 12px 16px;
+  text-align: left; max-width: 420px; width: 100%;
+}
+.objectives h4 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.objectives li { font-size: 12px; color: rgba(255,255,255,0.7); margin-left: 16px; margin-bottom: 4px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<!-- Starfield (background, visible in letterbox area) -->
+<div id="starfield"></div>
+
+<!-- Popup overlay -->
+<div id="popup-overlay">
+  <div id="popup-box">
+    <button class="close-btn" onclick="closePopup()">✕</button>
+    <h3 id="popup-title"></h3>
+    <p id="popup-content"></p>
+  </div>
+</div>
+
+<!-- ===== 16:9 APP FRAME ===== -->
+<div id="app-frame">
+
+<!-- Floating sound toggle -->
+<div class="sound-toggle-anchor">
+  <button id="sound-toggle" onclick="toggleSound()" title="Aktif/Matikan Suara">🔊</button>
+</div>
+
+<div class="page">
+<!-- HEADER -->
+<header>
+  <div class="header-badge">IPA · Kelas X · Fase E · Kurikulum Merdeka</div>
+  <h1>Proses Pemanasan Global</h1>
+  <p class="subtitle">Lab Virtual Interaktif — Panduan untuk Siswa SMA</p>
+  <div class="creator-tag">| Pembuat : Ahmad Subarkah, S.Si | 2026 |</div>
+</header>
+
+<!-- PROGRESS -->
+<div id="progress-section" style="display:none;">
+  <div class="progress-label">
+    <span id="step-label">Tahap 1 dari 6</span>
+    <span id="step-pct">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="step-dots" id="step-dots"></div>
+</div>
+
+<!-- MAIN STAGE -->
+<div id="main-stage">
+
+  <!-- START SCREEN -->
+  <div id="start-screen">
+    <div class="earth-intro"></div>
+    <h2>Selamat Datang di Lab Virtual Pemanasan Global</h2>
+    <p>Jelajahi proses terjadinya pemanasan global melalui 6 tahap animasi interaktif, mulai dari radiasi matahari hingga dampak nyata bagi kehidupan di Bumi.</p>
+    <div class="objectives">
+      <h4>🎯 Tujuan Pembelajaran</h4>
+      <ul>
+        <li>Menjelaskan mekanisme efek rumah kaca alami dan yang diperkuat manusia</li>
+        <li>Mengidentifikasi sumber-sumber Gas Rumah Kaca (GRK)</li>
+        <li>Menganalisis dampak pemanasan global terhadap lingkungan dan ekosistem</li>
+      </ul>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="startSim()">🚀 Mulai Simulasi</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 1: MATAHARI → BUMI ======= -->
+  <div class="sim-panel" id="panel1">
+    <div>
+      <div class="stage-label"><div class="stage-num">1</div> Tahap 1 dari 6</div>
+      <div class="stage-title">☀️ Radiasi Matahari Masuk ke Atmosfer</div>
+    </div>
+    <div class="canvas-box">
+      <svg id="scene1-svg" viewBox="0 0 500 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Space bg gradient -->
+        <defs>
+          <radialGradient id="spaceGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0a0a2e"/>
+            <stop offset="100%" stop-color="#000010"/>
+          </radialGradient>
+          <radialGradient id="sunGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#fff7a0"/>
+            <stop offset="60%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#FF8C00"/>
+          </radialGradient>
+          <radialGradient id="earthGrad1" cx="35%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#2980b9"/>
+            <stop offset="45%" stop-color="#1a6b3c"/>
+            <stop offset="100%" stop-color="#0d4f2a"/>
+          </radialGradient>
+        </defs>
+        <!-- Sun -->
+        <g class="sun-circle" data-popup="Matahari menghasilkan energi melalui reaksi fusi nuklir hidrogen menjadi helium. Energi ini dipancarkan sebagai radiasi elektromagnetik, termasuk sinar ultraviolet (UV), cahaya tampak, dan inframerah, dengan total daya ~3.8×10²⁶ watt (NASA, 2023).">
+          <circle cx="60" cy="100" r="38" fill="url(#sunGrad)"/>
+          <circle cx="60" cy="100" r="44" fill="none" stroke="#FFD700" stroke-width="2" opacity="0.3"/>
+          <circle cx="60" cy="100" r="52" fill="none" stroke="#FF8C00" stroke-width="1" opacity="0.15"/>
+          <text x="60" y="105" fill="#7a4800" font-size="11" font-weight="bold" text-anchor="middle" font-family="Arial">☀️</text>
+          <text x="60" y="155" fill="#FFD700" font-size="9" text-anchor="middle" font-family="Arial">MATAHARI</text>
+          <text x="60" y="167" fill="rgba(255,255,255,0.4)" font-size="7" text-anchor="middle" font-family="Arial">(klik untuk info)</text>
+        </g>
+        <!-- Atmosphere layer -->
+        <g class="atmo-glow" data-popup="Atmosfer Bumi terdiri dari 78% Nitrogen, 21% Oksigen, dan 1% gas lain termasuk gas rumah kaca. Lapisan ini menyerap sebagian radiasi UV berbahaya dan memungkinkan sebagian besar cahaya tampak dan inframerah masuk ke permukaan bumi (NOAA, 2023).">
+          <ellipse cx="370" cy="120" rx="115" ry="105" fill="none" stroke="rgba(100,180,255,0.35)" stroke-width="12"/>
+          <text x="380" y="25" fill="rgba(100,180,255,0.7)" font-size="9" text-anchor="middle" font-family="Arial">ATMOSFER</text>
+        </g>
+        <!-- Earth -->
+        <g data-popup="Bumi menerima radiasi matahari terutama dalam bentuk cahaya tampak dan inframerah-dekat. Sekitar 30% dipantulkan kembali ke luar angkasa (albedo), sedangkan 70% diserap oleh permukaan dan atmosfer, memanaskan bumi (IPCC, 2021).">
+          <circle cx="370" cy="120" r="70" fill="url(#earthGrad1)"/>
+          <circle cx="370" cy="120" r="70" fill="none" stroke="rgba(41,128,185,0.4)" stroke-width="2"/>
+          <text x="370" y="124" fill="rgba(255,255,255,0.9)" font-size="18" text-anchor="middle">🌍</text>
+          <text x="370" y="208" fill="rgba(255,255,255,0.6)" font-size="9" text-anchor="middle" font-family="Arial">BUMI</text>
+        </g>
+        <!-- Rays -->
+        <g id="rays">
+          <line class="ray" x1="105" y1="80" x2="295" y2="60" stroke="#FFD700" stroke-width="2.5" opacity="0.9"/>
+          <line class="ray" x1="105" y1="95" x2="295" y2="95" stroke="#FFA500" stroke-width="3" opacity="0.95"/>
+          <line class="ray" x1="105" y1="110" x2="295" y2="130" stroke="#FFD700" stroke-width="2.5" opacity="0.9"/>
+          <line class="ray" x1="102" y1="68" x2="260" y2="40" stroke="#FFE066" stroke-width="1.5" opacity="0.6"/>
+          <line class="ray" x1="102" y1="125" x2="260" y2="155" stroke="#FFE066" stroke-width="1.5" opacity="0.6"/>
+        </g>
+        <!-- Labels on rays -->
+        <text x="200" y="78" fill="#FFD700" font-size="9" text-anchor="middle" font-family="Arial" transform="rotate(-5 200 78)">Radiasi Matahari</text>
+        <text x="198" y="108" fill="#FFA500" font-size="9" text-anchor="middle" font-family="Arial">Cahaya Tampak</text>
+        <text x="198" y="148" fill="#FFE066" font-size="9" text-anchor="middle" font-family="Arial" transform="rotate(5 198 148)">Sinar Inframerah</text>
+      </svg>
+    </div>
+    <div class="info-box">
+      <strong>☀️ Radiasi Elektromagnetik Matahari</strong><br>
+      Matahari memancarkan energi sekitar <strong>1.361 W/m²</strong> saat mencapai batas atas atmosfer Bumi (disebut <em>solar constant</em>). Radiasi ini terdiri dari: sinar ultraviolet (9%), cahaya tampak (43%), dan inframerah (48%). Sekitar <strong>30% dipantulkan</strong> kembali ke luar angkasa oleh awan, aerosol, dan permukaan bumi (albedo), sedangkan <strong>70% diserap</strong> dan memanaskan sistem Bumi.
+      <span class="ref">📚 Referensi: IPCC AR6 (2021), Chapter 7; Hartmann, D.L. (2016) Global Physical Climatology</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()" id="btn-prev-1" disabled>◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="nextStep()">Selanjutnya ▶</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 2: EFEK RUMAH KACA ALAMI ======= -->
+  <div class="sim-panel" id="panel2">
+    <div>
+      <div class="stage-label"><div class="stage-num">2</div> Tahap 2 dari 6</div>
+      <div class="stage-title">🌿 Efek Rumah Kaca Alami</div>
+    </div>
+    <div class="canvas-box">
+      <svg id="scene2-svg" viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="e2earthGrad" cx="35%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#2980b9"/>
+            <stop offset="45%" stop-color="#1a6b3c"/>
+            <stop offset="100%" stop-color="#0d4f2a"/>
+          </radialGradient>
+          <radialGradient id="sunGrad2" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#fff7a0"/>
+            <stop offset="60%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#FF8C00"/>
+          </radialGradient>
+        </defs>
+        <!-- Sun small -->
+        <g class="sun-circle">
+          <circle cx="50" cy="70" r="26" fill="url(#sunGrad2)"/>
+          <text x="50" y="103" fill="#FFD700" font-size="7" text-anchor="middle" font-family="Arial">MATAHARI</text>
+        </g>
+        <!-- GHG Layer -->
+        <g class="ghg-layer" data-popup="Gas Rumah Kaca alami meliputi: Uap Air (H₂O, ~36-70% kontribusi), CO₂ (~9-26%), Metana CH₄ (~4-9%), dan Ozon (O₃, ~3-7%). Tanpa gas-gas ini, suhu rata-rata Bumi hanya sekitar -18°C. Berkat efek rumah kaca alami, suhu rata-rata menjadi +15°C sehingga kehidupan dapat berlangsung (NOAA, 2023).">
+          <ellipse cx="290" cy="130" rx="145" ry="120" fill="rgba(100,200,120,0.12)" stroke="rgba(100,220,100,0.5)" stroke-width="10"/>
+          <ellipse cx="290" cy="130" rx="125" ry="100" fill="rgba(100,200,120,0.06)" stroke="rgba(100,220,100,0.25)" stroke-width="3"/>
+          <text x="290" y="18" fill="rgba(100,220,100,0.8)" font-size="9" text-anchor="middle" font-family="Arial">LAPISAN GAS RUMAH KACA ALAMI</text>
+          <text x="290" y="28" fill="rgba(100,220,100,0.6)" font-size="8" text-anchor="middle" font-family="Arial">H₂O, CO₂, CH₄, O₃  (klik untuk info)</text>
+        </g>
+        <!-- Earth -->
+        <circle cx="290" cy="130" r="80" fill="url(#e2earthGrad)"/>
+        <circle cx="290" cy="130" r="80" fill="none" stroke="rgba(41,128,185,0.3)" stroke-width="2"/>
+        <text x="290" y="134" fill="rgba(255,255,255,0.9)" font-size="20" text-anchor="middle">🌍</text>
+        <!-- Incoming ray -->
+        <line x1="80" y1="75" x2="200" y2="100" stroke="#FFD700" stroke-width="2.5" opacity="0.9"/>
+        <text x="140" y="88" fill="#FFD700" font-size="8" text-anchor="middle" font-family="Arial">Radiasi masuk</text>
+        <!-- Reflected IR arrows from atmosphere -->
+        <path id="ra1" class="reflect-arrow" d="M 200 100 Q 220 60 240 90 Q 260 120 240 145" stroke="#FF4444" stroke-width="2.5" stroke-dasharray="200" stroke-dashoffset="200" fill="none" marker-end="url(#arrowRed)"/>
+        <path id="ra2" class="reflect-arrow" d="M 210 110 Q 230 55 255 85 Q 275 110 258 138" stroke="#FF6B35" stroke-width="2" stroke-dasharray="200" stroke-dashoffset="200" fill="none"/>
+        <path id="ra3" class="reflect-arrow" d="M 195 90 Q 190 45 215 65" stroke="#FF4444" stroke-width="1.5" stroke-dasharray="200" stroke-dashoffset="200" fill="none" opacity="0.6"/>
+        <defs>
+          <marker id="arrowRed" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#FF4444"/>
+          </marker>
+        </defs>
+        <!-- Labels -->
+        <text x="170" y="155" fill="#FF6644" font-size="8" text-anchor="middle" font-family="Arial">Inframerah dipantulkan</text>
+        <text x="170" y="165" fill="#FF6644" font-size="8" text-anchor="middle" font-family="Arial">kembali ke Bumi</text>
+        <text x="290" y="235" fill="rgba(255,255,255,0.5)" font-size="8" text-anchor="middle" font-family="Arial">Sebagian panas terperangkap → Bumi tetap hangat</text>
+      </svg>
+    </div>
+    <div class="info-box">
+      <strong>🌿 Efek Rumah Kaca Alami — Mekanisme Kehidupan</strong><br>
+      Gas rumah kaca <strong>alami</strong> menyerap radiasi inframerah dari permukaan Bumi, lalu memancarkan kembali sebagian ke Bumi. Proses ini menjaga suhu rata-rata Bumi sekitar <strong>+15°C</strong>. Tanpa efek rumah kaca alami, Bumi hanya bersuhu rata-rata <strong>-18°C</strong> dan tidak dapat dihuni makhluk hidup. Gas utama: <strong>Uap Air (H₂O)</strong> berkontribusi terbesar (~50%), diikuti <strong>CO₂</strong>, <strong>CH₄</strong>, dan <strong>O₃</strong>.
+      <span class="ref">📚 Referensi: Kiehl & Trenberth (1997) Bull. Am. Met. Soc.; NOAA (2023) Climate.gov</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="nextStep()">Selanjutnya ▶</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 3: AKTIVITAS MANUSIA ======= -->
+  <div class="sim-panel" id="panel3">
+    <div>
+      <div class="stage-label"><div class="stage-num">3</div> Tahap 3 dari 6</div>
+      <div class="stage-title">🏭 Aktivitas Manusia Meningkatkan GRK</div>
+    </div>
+    <div class="canvas-box" style="min-height:200px; padding: 10px 8px;">
+      <svg id="scene3-svg" viewBox="0 0 540 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="skyGrad" cx="50%" cy="0%" r="100%">
+            <stop offset="0%" stop-color="#1a1a3e"/>
+            <stop offset="100%" stop-color="#0a0a20"/>
+          </radialGradient>
+        </defs>
+        <rect width="540" height="210" fill="url(#skyGrad)"/>
+        <!-- Ground -->
+        <rect x="0" y="170" width="540" height="40" fill="#1a1a3e" opacity="0.5"/>
+
+        <!-- Factory 1 -->
+        <g class="factory" data-popup="Pembangkit listrik bahan bakar fosil (batu bara, minyak, gas bumi) adalah penyumbang CO₂ terbesar, menyumbang ~40% emisi CO₂ global dari energi. Di Indonesia, sektor energi berkontribusi ~65% dari total emisi GRK nasional (KLHK, 2022).">
+          <rect x="30" y="120" width="60" height="50" fill="#2c3e50" stroke="#4a5568" stroke-width="1"/>
+          <rect x="45" y="105" width="14" height="65" fill="#374151"/>
+          <rect x="65" y="95" width="14" height="75" fill="#374151"/>
+          <rect x="37" y="108" width="8" height="8" fill="#4a5568"/>
+          <rect x="56" y="100" width="8" height="8" fill="#4a5568"/>
+          <ellipse class="smoke" cx="52" cy="104" rx="6" ry="4" fill="rgba(150,150,150,0.6)"/>
+          <ellipse class="smoke" cx="72" cy="94" rx="6" ry="4" fill="rgba(170,170,170,0.55)"/>
+          <ellipse class="smoke" cx="52" cy="95" rx="8" ry="5" fill="rgba(100,100,100,0.4)"/>
+          <ellipse class="smoke" cx="72" cy="84" rx="9" ry="5" fill="rgba(120,120,120,0.35)"/>
+          <text x="60" y="195" fill="rgba(255,150,50,0.9)" font-size="8" text-anchor="middle" font-family="Arial">🏭 Industri</text>
+          <text x="60" y="204" fill="rgba(255,255,255,0.3)" font-size="6.5" text-anchor="middle" font-family="Arial">CO₂, SO₂</text>
+        </g>
+
+        <!-- Car/Transport -->
+        <g class="factory" data-popup="Sektor transportasi menyumbang sekitar 16% emisi GRK global. Di Indonesia, kendaraan bermotor menyumbang ~23% emisi sektor energi. Gas utama: CO₂ dan NOₓ (IPCC 2022, Working Group III).">
+          <rect x="145" y="148" width="70" height="28" rx="6" fill="#1e3a5f" stroke="#2980b9" stroke-width="1"/>
+          <rect x="158" y="138" width="44" height="16" rx="4" fill="#2c5282"/>
+          <circle cx="162" cy="178" r="9" fill="#111" stroke="#4a5568" stroke-width="2"/>
+          <circle cx="162" cy="178" r="4" fill="#4a5568"/>
+          <circle cx="198" cy="178" r="9" fill="#111" stroke="#4a5568" stroke-width="2"/>
+          <circle cx="198" cy="178" r="4" fill="#4a5568"/>
+          <ellipse class="smoke" cx="150" cy="160" rx="5" ry="3" fill="rgba(150,150,150,0.5)"/>
+          <ellipse class="smoke" cx="145" cy="154" rx="6" ry="3.5" fill="rgba(130,130,130,0.4)"/>
+          <text x="180" y="200" fill="rgba(255,150,50,0.9)" font-size="8" text-anchor="middle" font-family="Arial">🚗 Transportasi</text>
+          <text x="180" y="209" fill="rgba(255,255,255,0.3)" font-size="6.5" text-anchor="middle" font-family="Arial">CO₂, NOₓ</text>
+        </g>
+
+        <!-- Deforestation -->
+        <g class="factory" data-popup="Deforestasi dan perubahan penggunaan lahan menyumbang ~11% emisi GRK global. Hutan bertindak sebagai 'paru-paru Bumi' dengan menyerap CO₂ melalui fotosintesis. Indonesia kehilangan jutaan hektar hutan setiap tahunnya (Global Forest Watch, 2023).">
+          <text x="310" y="145" font-size="30" text-anchor="middle">🌳</text>
+          <text x="340" y="145" font-size="30" text-anchor="middle" opacity="0.4">🪵</text>
+          <text x="325" y="118" font-size="11" text-anchor="middle" fill="#e74c3c">⛏</text>
+          <line x1="325" y1="100" x2="325" y2="115" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <ellipse class="smoke" cx="314" cy="130" rx="7" ry="4" fill="rgba(200,100,50,0.4)"/>
+          <ellipse class="smoke" cx="318" cy="122" rx="8" ry="5" fill="rgba(180,80,30,0.35)"/>
+          <text x="325" y="200" fill="rgba(255,150,50,0.9)" font-size="8" text-anchor="middle" font-family="Arial">🌲 Deforestasi</text>
+          <text x="325" y="209" fill="rgba(255,255,255,0.3)" font-size="6.5" text-anchor="middle" font-family="Arial">Lepas CO₂</text>
+        </g>
+
+        <!-- Agriculture / Livestock -->
+        <g class="factory" data-popup="Sektor pertanian dan peternakan menyumbang ~10-12% emisi GRK global. Hewan ruminansia (sapi, kerbau) menghasilkan metana CH₄ melalui proses fermentasi enterik. Sawah padi juga menghasilkan CH₄ dalam kondisi tergenang air (IPCC, 2019 Special Report).">
+          <text x="440" y="155" font-size="28" text-anchor="middle">🐄</text>
+          <text x="470" y="158" font-size="18" text-anchor="middle">🌾</text>
+          <ellipse class="smoke" cx="435" cy="135" rx="6" ry="4" fill="rgba(150,200,100,0.4)"/>
+          <ellipse class="smoke" cx="432" cy="127" rx="7" ry="4.5" fill="rgba(130,180,80,0.35)"/>
+          <text x="450" y="200" fill="rgba(255,150,50,0.9)" font-size="8" text-anchor="middle" font-family="Arial">🐄 Pertanian</text>
+          <text x="450" y="209" fill="rgba(255,255,255,0.3)" font-size="6.5" text-anchor="middle" font-family="Arial">CH₄, N₂O</text>
+        </g>
+        <!-- Arrow up accumulating -->
+        <text x="270" y="50" fill="rgba(255,200,0,0.7)" font-size="10" text-anchor="middle" font-family="Arial">↑ CO₂ ↑ CH₄ ↑ N₂O menumpuk di atmosfer ↑</text>
+      </svg>
+    </div>
+    <div class="info-box">
+      <strong>🏭 Sumber Utama Emisi GRK Antropogenik</strong><br>
+      Sejak Revolusi Industri (1850-an), konsentrasi CO₂ atmosfer meningkat dari <strong>280 ppm → 421 ppm</strong> (2023), level tertinggi dalam 800.000 tahun terakhir. Tiga gas utama:
+      <div class="gas-tags" style="margin-top:6px;">
+        <span class="gas-tag" style="color:#FF6B35; border-color:#FF6B35;">CO₂ 76%</span>
+        <span class="gas-tag" style="color:#f39c12; border-color:#f39c12;">CH₄ 16%</span>
+        <span class="gas-tag" style="color:#9b59b6; border-color:#9b59b6;">N₂O 6%</span>
+        <span class="gas-tag" style="color:#1abc9c; border-color:#1abc9c;">F-gases 2%</span>
+      </div>
+      <span class="ref">📚 Referensi: IPCC AR6 WG3 (2022); Keeling Curve NOAA/Scripps (2023)</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="nextStep()">Selanjutnya ▶</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 4: AKUMULASI GRK ======= -->
+  <div class="sim-panel" id="panel4">
+    <div>
+      <div class="stage-label"><div class="stage-num">4</div> Tahap 4 dari 6</div>
+      <div class="stage-title">📈 Akumulasi Gas Rumah Kaca</div>
+    </div>
+    <div class="canvas-box">
+      <svg viewBox="0 0 500 260" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:500px;">
+        <defs>
+          <radialGradient id="e4earthGrad" cx="35%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#2980b9"/>
+            <stop offset="40%" stop-color="#1a6b3c"/>
+            <stop offset="100%" stop-color="#0d4f2a"/>
+          </radialGradient>
+          <radialGradient id="sunGrad4" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#fff7a0"/>
+            <stop offset="60%" stop-color="#FFD700"/>
+            <stop offset="100%" stop-color="#FF8C00"/>
+          </radialGradient>
+        </defs>
+        <!-- Sun -->
+        <g class="sun-circle"><circle cx="50" cy="70" r="26" fill="url(#sunGrad4)"/></g>
+        <!-- Thickened GHG layer -->
+        <g data-popup="Lapisan GRK yang menebal menyebabkan lebih banyak panas inframerah yang terperangkap. Sejak era pra-industri, konsentrasi CO₂ naik 50%, CH₄ naik 150%, dan N₂O naik 20%. Total peningkatan 'radiative forcing' mencapai +3.0 W/m² (IPCC AR6, 2021).">
+          <ellipse cx="290" cy="130" rx="145" ry="118" fill="rgba(200,100,50,0.2)" stroke="rgba(200,120,50,0.6)" stroke-width="16"/>
+          <ellipse cx="290" cy="130" rx="118" ry="95" fill="rgba(180,80,30,0.12)" stroke="rgba(180,100,30,0.35)" stroke-width="8"/>
+          <ellipse cx="290" cy="130" rx="92" ry="72" fill="rgba(150,60,20,0.06)" stroke="rgba(150,80,20,0.2)" stroke-width="4"/>
+          <text x="290" y="16" fill="rgba(230,130,50,0.9)" font-size="9" text-anchor="middle" font-family="Arial">LAPISAN GRK MENEBAL</text>
+          <text x="290" y="26" fill="rgba(230,130,50,0.6)" font-size="7.5" text-anchor="middle" font-family="Arial">CO₂↑ CH₄↑ N₂O↑ (klik untuk info)</text>
+        </g>
+        <!-- Earth -->
+        <circle cx="290" cy="130" r="68" fill="url(#e4earthGrad)"/>
+        <text x="290" y="134" fill="rgba(255,255,255,0.9)" font-size="18" text-anchor="middle">🌍</text>
+        <!-- Incoming ray -->
+        <line x1="80" y1="73" x2="196" y2="110" stroke="#FFD700" stroke-width="2" opacity="0.8"/>
+        <!-- Multiple bounce arrows -->
+        <path class="bounce-arrow" d="M 200 108 Q 218 62 240 90 Q 258 115 240 140" stroke="#FF2222" stroke-width="2.5" fill="none"/>
+        <path class="bounce-arrow" d="M 214 118 Q 235 55 260 82 Q 280 110 262 140" stroke="#FF4444" stroke-width="2" fill="none"/>
+        <path class="bounce-arrow" d="M 205 100 Q 200 42 228 62 Q 248 80 238 105" stroke="#FF6644" stroke-width="2" fill="none"/>
+        <path class="bounce-arrow" d="M 196 112 Q 186 52 210 65 Q 228 76 222 100" stroke="#FF8833" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <!-- Comparison labels -->
+        <text x="155" y="92" fill="rgba(255,200,100,0.7)" font-size="8" font-family="Arial">Alami: 1 pantulan</text>
+        <text x="155" y="105" fill="rgba(255,80,50,0.85)" font-size="8" font-family="Arial">Sekarang: 4× lipat</text>
+      </svg>
+    </div>
+
+    <!-- SLIDER -->
+    <div class="slider-section">
+      <h4>⚖️ Perbandingan: Efek Rumah Kaca Alami vs Akibat Manusia</h4>
+      <input type="range" min="0" max="100" value="70" id="ghg-slider" oninput="updateSlider(this.value)" onchange="sndSliderTick(this.value)">
+      <div class="slider-labels"><span>🌿 100% Alami (pra-industri)</span><span>🏭 100% Antropogenik</span></div>
+      <div class="slider-output" style="margin-top:10px;">
+        <div style="flex:1;">
+          <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-bottom:4px;">Efek Alami (pra-industri)</div>
+          <div class="s-bar"><div class="s-bar-fill natural" id="bar-nat" style="width:30%">+15°C</div></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:11px; color:rgba(255,255,255,0.5); margin-bottom:4px;">Efek Tambahan Manusia</div>
+          <div class="s-bar"><div class="s-bar-fill human" id="bar-hum" style="width:70%">+1.2°C extra</div></div>
+        </div>
+      </div>
+      <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:8px; text-align:center;" id="slider-info">
+        Suhu rata-rata Bumi saat ini: <strong style="color:#FF6B35;">+16.2°C</strong> (naik 1.2°C dari era pra-industri)
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>📈 Penumpukan GRK Memperkuat Efek Rumah Kaca</strong><br>
+      Akumulasi GRK antropogenik meningkatkan kemampuan atmosfer menyerap dan memantulkan kembali panas inframerah, menciptakan <em>enhanced greenhouse effect</em>. Menurut IPCC (2021), Bumi telah menghangat rata-rata <strong>+1.2°C</strong> sejak era pra-industri. Gas CH₄ memiliki potensi pemanasan global (GWP) <strong>84× lebih kuat</strong> dari CO₂ dalam 20 tahun.
+      <span class="ref">📚 Referensi: IPCC AR6 SPM (2021); Myhre et al. in Stocker et al. (2013) Climate Change</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="nextStep()">Selanjutnya ▶</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 5: PANAS TERPERANGKAP ======= -->
+  <div class="sim-panel" id="panel5">
+    <div>
+      <div class="stage-label"><div class="stage-num">5</div> Tahap 5 dari 6</div>
+      <div class="stage-title">🌡️ Panas Terperangkap — Suhu Bumi Meningkat</div>
+    </div>
+    <div class="canvas-box">
+      <div class="scene5-center">
+        <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:6px; text-align:center;">Klik tombol untuk melihat perubahan suhu Bumi</div>
+        <div id="earth-globe">
+          <svg viewBox="0 0 160 160" width="100%" height="100%" style="position:absolute;top:0;left:0;">
+            <!-- Continent shapes -->
+            <ellipse cx="60" cy="70" rx="18" ry="12" fill="rgba(30,120,60,0.5)" transform="rotate(-20 60 70)"/>
+            <ellipse cx="95" cy="60" rx="14" ry="18" fill="rgba(30,120,60,0.4)" transform="rotate(10 95 60)"/>
+            <ellipse cx="80" cy="100" rx="20" ry="10" fill="rgba(30,120,60,0.45)" transform="rotate(-10 80 100)"/>
+          </svg>
+        </div>
+        <div id="temp-display" class="temp-indicator">+15°C</div>
+        <div class="temp-label">Suhu Rata-rata Permukaan Bumi</div>
+        <div class="heat-badge" id="heat-badges">
+          <span class="heat-tag">Pra-industri: +15°C</span>
+          <span class="heat-tag">2023: +16.2°C</span>
+          <span class="heat-tag">Proyeksi 2100: +17-21°C</span>
+        </div>
+        <div class="btn-row" style="margin-top: 8px;">
+          <button class="btn btn-secondary" onclick="coolEarth()" id="btn-cool">🌍 Suhu Alami</button>
+          <button class="btn btn-danger" onclick="heatEarth()" id="btn-heat">🔥 Simulasi Pemanasan</button>
+        </div>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>🌡️ Rekaman Suhu Global</strong><br>
+      Tahun <strong>2023</strong> tercatat sebagai tahun <strong>terpanas dalam sejarah</strong> dengan anomali suhu +1.45°C di atas rata-rata pra-industri. Sistem laut, es, dan atmosfer semuanya merespons: lautan menyimpan >90% panas berlebih, es laut Arktik menyusut >13% per dekade, dan permukaan laut naik rata-rata 3.7 mm/tahun sejak 1993.
+      <span class="ref">📚 Referensi: WMO Global Climate 2023 Report; NASA GISS Surface Temperature Analysis (GISTEMP v4)</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="nextStep()">Selanjutnya ▶</button>
+    </div>
+  </div>
+
+  <!-- ======= PANEL 6: DAMPAK ======= -->
+  <div class="sim-panel" id="panel6">
+    <div>
+      <div class="stage-label"><div class="stage-num">6</div> Tahap 6 dari 6</div>
+      <div class="stage-title">🌍 Dampak Pemanasan Global</div>
+    </div>
+    <div style="font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:10px;">Klik atau sentuh setiap kartu untuk membaca penjelasan dampak 👆</div>
+    <div class="cards-grid">
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🧊</div><div class="card-title">Gletser Mencair</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🧊 Gletser Mencair</div>Sejak 1900, gletser global kehilangan >450 Gt massa es/tahun. Laju pencairan meningkat 6× dibanding 1990-an. (Zemp et al., 2019)</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🌊</div><div class="card-title">Kenaikan Permukaan Laut</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🌊 Kenaikan Laut</div>Permukaan laut naik 20 cm sejak 1900. Proyeksi 2100: naik 0.3–1.0 m (IPCC AR6). Mengancam kota pesisir & pulau kecil.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🌵</div><div class="card-title">Kekeringan Parah</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🌵 Kekeringan</div>Pemanasan global memperpanjang & memperparah kekeringan. Diperkirakan 40% populasi dunia akan mengalami kelangkaan air akut pada 2040 (UNCCD, 2022).</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🔥</div><div class="card-title">Kebakaran Hutan</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🔥 Kebakaran Hutan</div>Kebakaran hutan meningkat 2× lebih sering dan meluas. Indonesia kehilangan jutaan ha hutan gambut setiap musim kemarau panjang (BMKG, 2023).</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🪸</div><div class="card-title">Terumbu Karang Memutih</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🪸 Coral Bleaching</div>Kenaikan suhu laut 1-2°C menyebabkan simbiosis zooxanthella keluar dari karang (pemutihan). Great Barrier Reef mengalami 6 kali pemutihan massal sejak 1998 (AIMS, 2022).</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="flipCard(this)">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="icon">🌪️</div><div class="card-title">Cuaca Ekstrem</div><div class="tap-hint">↔ klik</div></div>
+          <div class="flip-back"><div class="back-title">🌪️ Cuaca Ekstrem</div>Frekuensi siklon tropis kategori 4-5 meningkat. Curah hujan ekstrem lebih sering & parah. Gelombang panas mematikan 3× lebih sering (IPCC AR6, 2021).</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top:14px;">
+      <strong>⚠️ Apa yang Bisa Kita Lakukan?</strong><br>
+      <strong>Mitigasi:</strong> Transisi energi terbarukan, efisiensi energi, reboisasi hutan.<br>
+      <strong>Adaptasi:</strong> Sistem peringatan dini bencana, pertanian tahan iklim, infrastruktur tahan banjir.<br>
+      Tujuan Perjanjian Paris (2015): membatasi pemanasan global <strong>&lt; 1.5°C</strong> di atas suhu pra-industri.
+      <span class="ref">📚 Referensi: IPCC AR6 WG2 (2022); Paris Agreement UNFCCC (2015)</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="prevStep()">◀ Sebelumnya</button>
+      <button class="btn btn-primary" onclick="startQuiz()">📝 Mulai Kuis Mini ▶</button>
+      <button class="btn btn-danger" onclick="resetSim()">🔄 Ulangi Simulasi</button>
+    </div>
+  </div>
+
+</div><!-- end main-stage -->
+
+<!-- ======= QUIZ SECTION ======= -->
+<div id="quiz-section">
+  <div class="quiz-header">
+    <h2>📝 Kuis Mini — Pemanasan Global</h2>
+    <p>Uji pemahamanmu! 5 soal pilihan ganda · Klik jawaban untuk melihat penjelasan</p>
+  </div>
+  <div id="quiz-body"></div>
+  <div class="quiz-result" id="quiz-result">
+    <div class="score-circle">
+      <div class="score-num" id="score-num">0</div>
+      <div class="score-den">/ 5</div>
+    </div>
+    <div class="result-msg" id="result-msg"></div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="retryQuiz()">🔁 Coba Lagi</button>
+      <button class="btn btn-secondary" onclick="resetSim()">🔄 Ulangi Simulasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>| Pembuat : Ahmad Subarkah, S.Si | 2026 |</span><br>
+  Media Pembelajaran IPA Kelas X Fase E · Kurikulum Merdeka · Referensi Ilmiah: IPCC, NOAA, NASA, KLHK
+</footer>
+
+</div><!-- end .page -->
+
+</div><!-- end #app-frame -->
+
+<script>
+/* ===== STARFIELD ===== */
+(function(){
+  const sf = document.getElementById('starfield');
+  for(let i=0;i<120;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const sz = Math.random()*2.2+0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    sf.appendChild(s);
+  }
+})();
+
+/* ===== SOUND ENGINE (Web Audio API - sintesis, tanpa file eksternal) ===== */
+let audioCtx = null;
+let soundEnabled = true;
+
+function ensureAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ return null; }
+  }
+  if(audioCtx.state === 'suspended'){ audioCtx.resume(); }
+  return audioCtx;
+}
+
+function toggleSound(){
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('sound-toggle');
+  if(soundEnabled){
+    btn.textContent = '🔊';
+    btn.classList.remove('muted');
+    ensureAudio();
+    playTone(660,0.08,'sine',0.08);
+  } else {
+    btn.textContent = '🔇';
+    btn.classList.add('muted');
+  }
+}
+
+function playTone(freq, dur, type='sine', vol=0.12, delay=0){
+  if(!soundEnabled) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  const t0 = ctx.currentTime + delay;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0+dur+0.05);
+}
+
+function playSweep(f1, f2, dur, type='sine', vol=0.1, delay=0){
+  if(!soundEnabled) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  const t0 = ctx.currentTime + delay;
+  osc.frequency.setValueAtTime(f1, t0);
+  osc.frequency.exponentialRampToValueAtTime(f2, t0+dur);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol, t0+0.05);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0+dur+0.05);
+}
+
+function playNoise(dur, filterType='lowpass', freq=1000, vol=0.08, delay=0){
+  if(!soundEnabled) return;
+  const ctx = ensureAudio();
+  if(!ctx) return;
+  const bufferSize = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++) data[i] = Math.random()*2-1;
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = filterType;
+  filter.frequency.value = freq;
+  const gain = ctx.createGain();
+  const t0 = ctx.currentTime + delay;
+  gain.gain.setValueAtTime(vol, t0);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  noise.start(t0);
+  noise.stop(t0+dur);
+}
+
+/* ----- Sound cues sesuai konteks tahap simulasi ----- */
+function sndUIClick(){ playTone(880,0.06,'sine',0.07); }
+
+function sndNext(){ // transisi maju (naik)
+  playTone(523.25,0.09,'triangle',0.09,0);
+  playTone(659.25,0.10,'triangle',0.09,0.07);
+  playTone(880.00,0.14,'triangle',0.09,0.14);
+}
+function sndPrev(){ // transisi mundur (turun)
+  playTone(880.00,0.09,'triangle',0.09,0);
+  playTone(659.25,0.10,'triangle',0.09,0.07);
+  playTone(523.25,0.14,'triangle',0.09,0.14);
+}
+function sndStart(){ // mulai simulasi - fanfare singkat
+  [523.25,659.25,783.99,1046.50].forEach((f,i)=>playTone(f,0.22,'triangle',0.10,i*0.09));
+}
+function sndPopupOpen(){ playTone(1318.5,0.07,'sine',0.05,0); playTone(1760,0.10,'sine',0.05,0.05); }
+function sndPopupClose(){ playTone(660,0.08,'sine',0.05,0); }
+
+function sndScene1(){ // ☀️ radiasi matahari - shimmer cerah
+  [1046.5,1318.5,1567.98,2093.0].forEach((f,i)=>playTone(f,0.5,'sine',0.045,i*0.06));
+}
+function sndScene2(){ // 🌿 efek rumah kaca alami - lembut, alami
+  playNoise(0.8,'bandpass',700,0.035,0);
+  [392.0,493.88,587.33].forEach((f,i)=>playTone(f,0.6,'sine',0.05,0.1+i*0.12));
+}
+function sndScene3(){ // 🏭 aktivitas manusia - mesin & asap
+  playNoise(0.6,'lowpass',350,0.07,0);
+  playTone(110,0.5,'square',0.04,0);
+  playTone(116.5,0.5,'square',0.03,0.05);
+}
+function sndScene4(){ // 📈 akumulasi GRK - tegang, menebal
+  playSweep(220,440,1.0,'sawtooth',0.05,0);
+  playNoise(1.0,'lowpass',500,0.04,0);
+}
+function sndScene5(){ // 🌡️ panas terperangkap - ambient masuk
+  playTone(196,0.8,'sine',0.04,0);
+  playTone(294,0.8,'sine',0.03,0.15);
+}
+function sndScene6(){ // 🌍 dampak - pop lembut
+  playTone(880,0.08,'triangle',0.07,0);
+  playTone(1108,0.10,'triangle',0.05,0.06);
+}
+function sndFlip(){ playNoise(0.18,'highpass',1800,0.05,0); } // kartu dibalik
+
+function sndHeatUp(){ // bumi memanas - nada naik + getaran rendah
+  playSweep(220,520,1.3,'sine',0.08,0);
+  playTone(80,1.3,'sawtooth',0.03,0);
+}
+function sndCoolDown(){ // bumi mendingin - nada turun menenangkan
+  playSweep(440,220,0.8,'sine',0.07,0);
+}
+function sndSliderTick(v){ // slider perbandingan alami vs manusia
+  const f = 300 + (v/100)*500;
+  playTone(f,0.07,'sine',0.05,0);
+}
+function sndCorrect(){ // jawaban benar - arpeggio mayor
+  [523.25,659.25,783.99,1046.50].forEach((f,i)=>playTone(f,0.22,'triangle',0.11,i*0.09));
+}
+function sndWrong(){ // jawaban salah - nada rendah disonan
+  playTone(196,0.30,'sawtooth',0.09,0);
+  playTone(185,0.35,'sawtooth',0.07,0.05);
+}
+function sndResultGreat(){ // skor sempurna
+  [523.25,659.25,783.99,1046.50,1318.5].forEach((f,i)=>playTone(f,0.25,'triangle',0.11,i*0.1));
+}
+function sndResultGood(){ // skor baik
+  [523.25,659.25,783.99].forEach((f,i)=>playTone(f,0.22,'triangle',0.10,i*0.1));
+}
+function sndResultRetry(){ // skor rendah - dorongan lembut
+  playTone(392,0.25,'sine',0.08,0);
+  playTone(349.23,0.3,'sine',0.07,0.15);
+}
+function sndReset(){ playSweep(880,220,0.5,'triangle',0.08,0); } // ulangi simulasi
+
+/* ===== STATE ===== */
+let currentStep = 0; // 0=start, 1-6=panels
+const TOTAL_STEPS = 6;
+
+/* ===== POPUP DATA ===== */
+const popupData = {
+  'Matahari menghasilkan energi': {
+    title: '☀️ Matahari — Sumber Energi Bumi',
+    content: 'Matahari menghasilkan energi melalui reaksi fusi nuklir (hidrogen → helium) di intinya yang bersuhu ~15 juta °C. Energi ini merambat sebagai radiasi elektromagnetik. Total daya yang dipancarkan sekitar 3.8×10²⁶ watt. Jarak rata-rata Bumi–Matahari adalah 150 juta km (1 AU), sehingga energi yang diterima Bumi sekitar 1.361 W/m² (Solar Constant). Referensi: NASA Solar Physics (2023).'
+  }
+};
+
+/* ===== DELEGATE POPUP CLICK ===== */
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-popup]');
+  if(el){
+    const txt = el.getAttribute('data-popup');
+    showPopup('ℹ️ Informasi Ilmiah', txt);
+  }
+  // Option btn handled separately
+});
+
+function showPopup(title, content){
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-content').textContent = content;
+  document.getElementById('popup-overlay').classList.add('open');
+  sndPopupOpen();
+}
+function closePopup(){
+  document.getElementById('popup-overlay').classList.remove('open');
+  sndPopupClose();
+}
+document.getElementById('popup-overlay').addEventListener('click', function(e){
+  if(e.target === this) closePopup();
+});
+
+/* ===== FLIP CARD (Dampak) ===== */
+function flipCard(el){
+  el.classList.toggle('flipped');
+  sndFlip();
+}
+
+/* ===== NAVIGATION ===== */
+function startSim(){
+  ensureAudio();
+  sndStart();
+  document.getElementById('start-screen').style.display='none';
+  document.getElementById('progress-section').style.display='block';
+  buildDots();
+  goToStep(1);
+}
+
+function goToStep(n){
+  // Hide all panels
+  document.querySelectorAll('.sim-panel').forEach(p=>p.classList.remove('active'));
+  currentStep = n;
+  const panel = document.getElementById('panel'+n);
+  if(panel){ panel.classList.add('active'); }
+  updateProgress();
+  // Trigger scene animations
+  if(n===2) triggerScene2();
+  if(n===4) triggerScene4();
+  // Sound cue sesuai tahap
+  setTimeout(()=>playStepSound(n), 180);
+}
+
+function playStepSound(n){
+  switch(n){
+    case 1: sndScene1(); break;
+    case 2: sndScene2(); break;
+    case 3: sndScene3(); break;
+    case 4: sndScene4(); break;
+    case 5: sndScene5(); break;
+    case 6: sndScene6(); break;
+  }
+}
+
+function nextStep(){
+  if(currentStep < TOTAL_STEPS){ sndNext(); goToStep(currentStep+1); }
+}
+function prevStep(){
+  if(currentStep > 1){ sndPrev(); goToStep(currentStep-1); }
+}
+
+function updateProgress(){
+  const pct = Math.round((currentStep/TOTAL_STEPS)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('step-label').textContent = `Tahap ${currentStep} dari ${TOTAL_STEPS}`;
+  document.getElementById('step-pct').textContent = pct+'%';
+  // Update dots
+  document.querySelectorAll('.step-dot').forEach((d,i)=>{
+    d.classList.remove('active','done');
+    if(i+1 === currentStep) d.classList.add('active');
+    else if(i+1 < currentStep) d.classList.add('done');
+  });
+}
+
+function buildDots(){
+  const c = document.getElementById('step-dots');
+  c.innerHTML='';
+  const labels = ['Radiasi Matahari','Efek Alami','Aktivitas Manusia','Akumulasi GRK','Panas Terperangkap','Dampak'];
+  for(let i=1;i<=TOTAL_STEPS;i++){
+    const d = document.createElement('div');
+    d.className='step-dot';
+    d.title=labels[i-1];
+    d.onclick=()=>{ sndUIClick(); goToStep(i); };
+    c.appendChild(d);
+  }
+}
+
+/* ===== SCENE 2 ANIMATION ===== */
+function triggerScene2(){
+  const arrows = document.querySelectorAll('#scene2-svg .reflect-arrow');
+  arrows.forEach((a,i)=>{
+    setTimeout(()=>{ a.classList.add('go'); }, i*400);
+  });
+}
+
+/* ===== SCENE 4 ANIMATION ===== */
+function triggerScene4(){
+  const arrows = document.querySelectorAll('#panel4 .bounce-arrow');
+  arrows.forEach((a,i)=>{
+    setTimeout(()=>{
+      a.style.animation = `arrowGo 0.7s ease ${i*0.4}s forwards`;
+    }, 100);
+  });
+}
+
+/* ===== SLIDER ===== */
+function updateSlider(v){
+  const nat = Math.max(10, 100-v);
+  const hum = v;
+  document.getElementById('bar-nat').style.width = nat+'%';
+  document.getElementById('bar-hum').style.width = hum+'%';
+  const extra = (v/100*1.5).toFixed(1);
+  document.getElementById('slider-info').innerHTML =
+    `Kontribusi manusia <strong style="color:#FF6B35;">${v}%</strong> → Peningkatan suhu tambahan: <strong style="color:#FF6B35;">+${extra}°C</strong>`;
+}
+
+/* ===== EARTH HEAT ===== */
+function heatEarth(){
+  sndHeatUp();
+  const g = document.getElementById('earth-globe');
+  const t = document.getElementById('temp-display');
+  g.classList.add('warm');
+  t.classList.add('hot');
+  t.textContent = '+16.2°C';
+  let deg = 15.0;
+  const iv = setInterval(()=>{
+    deg = Math.min(16.2, deg+0.05);
+    t.textContent = '+'+deg.toFixed(1)+'°C';
+    if(deg>=16.2) clearInterval(iv);
+  }, 40);
+}
+function coolEarth(){
+  sndCoolDown();
+  const g = document.getElementById('earth-globe');
+  const t = document.getElementById('temp-display');
+  g.classList.remove('warm');
+  t.classList.remove('hot');
+  t.textContent = '+15°C';
+}
+
+/* ===== QUIZ DATA ===== */
+const quizData = [
+  {
+    q: 'Gas rumah kaca yang paling banyak dihasilkan oleh aktivitas manusia (dalam hal kontribusi emisi total) adalah...',
+    options: ['N₂O (Dinitrogen Oksida)', 'CO₂ (Karbon Dioksida)', 'O₃ (Ozon)', 'H₂ (Hidrogen)'],
+    answer: 1,
+    explanation: 'CO₂ menyumbang sekitar 76% emisi GRK dari aktivitas manusia, terutama dari pembakaran bahan bakar fosil dan deforestasi. (Sumber: IPCC AR6 WG3, 2022)'
+  },
+  {
+    q: 'Dampak langsung pemanasan global pada lautan yang paling nyata adalah...',
+    options: ['Terumbu karang tumbuh subur', 'Kenaikan permukaan laut', 'Curah hujan di laut berkurang', 'Suhu laut menurun'],
+    answer: 1,
+    explanation: 'Pemanasan global menyebabkan pencairan gletser dan es kutub, serta ekspansi termal air laut, sehingga permukaan laut naik rata-rata 3.7 mm/tahun sejak 1993. (IPCC AR6, 2021)'
+  },
+  {
+    q: 'Tanpa efek rumah kaca alami, suhu rata-rata permukaan Bumi diperkirakan sekitar...',
+    options: ['+5°C', '0°C', '-18°C', '-50°C'],
+    answer: 2,
+    explanation: 'Tanpa gas rumah kaca alami (H₂O, CO₂, CH₄, O₃), suhu rata-rata Bumi hanya sekitar -18°C. Efek rumah kaca alami menambah ~33°C sehingga suhu menjadi +15°C. (Kiehl & Trenberth, 1997)'
+  },
+  {
+    q: 'Gas CH₄ (metana) lebih berbahaya dari CO₂ sebagai gas rumah kaca karena...',
+    options: [
+      'Metana lebih banyak jumlahnya di atmosfer',
+      'Potensi pemanasan metana 84× lebih kuat dari CO₂ dalam 20 tahun',
+      'Metana tidak bisa dipecah oleh atmosfer',
+      'Metana dihasilkan hanya oleh industri besar'
+    ],
+    answer: 1,
+    explanation: 'CH₄ memiliki Global Warming Potential (GWP) 84 kali lebih tinggi dari CO₂ dalam periode 20 tahun, meskipun umurnya di atmosfer lebih pendek (~12 tahun). Sumbernya: peternakan, sawah padi, TPA sampah. (IPCC, 2021)'
+  },
+  {
+    q: 'Target Perjanjian Paris (2015) untuk membatasi dampak pemanasan global adalah...',
+    options: [
+      'Mengurangi emisi CO₂ sebesar 50% pada 2030',
+      'Membatasi pemanasan global di bawah 1.5°C dari era pra-industri',
+      'Menghilangkan seluruh emisi karbon pada tahun 2050',
+      'Menjaga suhu Bumi tetap sama dengan tahun 1990'
+    ],
+    answer: 1,
+    explanation: 'Perjanjian Paris (2015) menetapkan tujuan membatasi kenaikan suhu global di bawah 2°C, dan berupaya membatasi pada 1.5°C di atas level pra-industri untuk menghindari dampak iklim yang paling parah. (UNFCCC, 2015)'
+  }
+];
+
+let quizAnswered = [];
+let quizScore = 0;
+
+function startQuiz(){
+  sndNext();
+  document.getElementById('main-stage').style.display='none';
+  document.getElementById('progress-section').style.display='none';
+  const qs = document.getElementById('quiz-section');
+  qs.classList.add('active');
+  buildQuiz();
+  document.getElementById('app-frame').scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildQuiz(){
+  quizAnswered = new Array(quizData.length).fill(false);
+  quizScore = 0;
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = '';
+  document.getElementById('quiz-result').classList.remove('show');
+
+  quizData.forEach((q,qi)=>{
+    const card = document.createElement('div');
+    card.className='question-card';
+    const letters=['A','B','C','D'];
+    const optsHtml = q.options.map((opt,oi)=>`
+      <button class="option-btn" onclick="answerQ(${qi},${oi},this)" id="opt-${qi}-${oi}">
+        <div class="option-letter">${letters[oi]}</div>
+        ${opt}
+      </button>
+    `).join('');
+    card.innerHTML=`
+      <div class="question-num">SOAL ${qi+1} / ${quizData.length}</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${qi}">${q.explanation}</div>
+    `;
+    body.appendChild(card);
+  });
+}
+
+function answerQ(qi, oi, btn){
+  if(quizAnswered[qi]) return;
+  quizAnswered[qi]=true;
+  const q = quizData[qi];
+  const allBtns = document.querySelectorAll(`#opt-${qi}-0, #opt-${qi}-1, #opt-${qi}-2, #opt-${qi}-3`);
+  allBtns.forEach(b=>b.classList.add('disabled'));
+  if(oi===q.answer){
+    btn.classList.add('correct');
+    quizScore++;
+    sndCorrect();
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById(`opt-${qi}-${q.answer}`).classList.add('correct');
+    sndWrong();
+  }
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  // Check if all answered
+  if(quizAnswered.every(a=>a)){
+    setTimeout(showResult, 800);
+  }
+}
+
+function showResult(){
+  const r = document.getElementById('quiz-result');
+  r.classList.add('show');
+  document.getElementById('score-num').textContent = quizScore;
+  let msg='', sub='';
+  if(quizScore===5){ msg='🏆 Sempurna! Luar Biasa!'; sub='Kamu memahami proses pemanasan global dengan sangat baik. Teruskan semangat belajarnya!'; sndResultGreat(); }
+  else if(quizScore>=3){ msg='👍 Bagus! Hampir sempurna!'; sub='Kamu sudah memahami sebagian besar materi. Coba pelajari kembali soal yang salah ya!'; sndResultGood(); }
+  else { msg='📚 Yuk Belajar Lagi!'; sub='Jangan menyerah! Ulangi simulasi dan baca penjelasan di setiap tahap dengan seksama.'; sndResultRetry(); }
+  document.getElementById('result-msg').textContent=msg;
+  document.getElementById('result-sub').textContent=sub;
+  r.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function retryQuiz(){ sndUIClick(); buildQuiz(); document.getElementById('app-frame').scrollTo({top:0,behavior:'smooth'}); }
+
+function resetSim(){
+  sndReset();
+  document.getElementById('quiz-section').classList.remove('active');
+  document.getElementById('main-stage').style.display='block';
+  document.getElementById('progress-section').style.display='none';
+  document.querySelectorAll('.sim-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('start-screen').style.display='flex';
+  currentStep=0;
+  coolEarth();
+  // Reset scene2 arrows
+  document.querySelectorAll('#scene2-svg .reflect-arrow').forEach(a=>a.classList.remove('go'));
+  document.getElementById('app-frame').scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
